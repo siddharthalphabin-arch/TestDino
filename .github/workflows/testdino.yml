@@ -33,4 +33,5 @@ jobs:
     - name: Run Playwright tests
       env:
         TESTDINO_TOKEN: ${{ secrets.TESTDINO_TOKEN }}
+        TESTDINO_CI_RUN_ID: ${{ github.run_id }}
       run: npx playwright test --shard=${{ matrix.shardIndex }}/${{ matrix.shardTotal }}
